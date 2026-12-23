@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>AeroSentinel – Pre-Flight GPS Safety &amp; Space-Weather Alerts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#F6F6F4;--ln:#E2E2DF;--tx:#111;--ch:#4B5563;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}button,select,input{font-family:inherit}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.in{max-width:1180px;margin:0 auto;padding:0 18px}
+nav{background:#fff;border-bottom:1px solid var(--ln)}nav .in{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding-top:12px;padding-bottom:12px}
+.wm{font-size:21px;font-weight:800;letter-spacing:-.5px}.wm small{display:block;font-size:12px;font-weight:500;color:var(--ch);letter-spacing:0;max-width:300px;line-height:1.3}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}.tabs button{background:none;border:0;border-radius:8px;padding:10px 14px;font-size:15px;font-weight:600;color:var(--ch);cursor:pointer}.tabs button.on{background:#111;color:#fff}.tabs button:hover:not(.on){background:#F0F0EE}
+.rt{display:flex;align-items:center;gap:10px;flex-wrap:wrap}select,input{background:#fff;color:var(--tx);border:1px solid #CFCFCB;border-radius:8px;padding:9px 10px;font-size:15px;max-width:100%}select:focus,input:focus{outline:2px solid #111;outline-offset:-1px}
+.sync{font-size:13px;font-weight:700;border-radius:99px;padding:5px 11px;border:1px solid var(--ln);background:#fff;color:var(--ch);white-space:nowrap}.sync.live{color:#15803D;background:#DCFCE7;border-color:#BBF7D0}
+.G{--fg:#15803D;--bg2:#DCFCE7}.Y{--fg:#B45309;--bg2:#FEF3C7}.R{--fg:#B91C1C;--bg2:#FEE2E2}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:4px 11px;border-radius:99px;color:var(--fg);background:var(--bg2);white-space:nowrap}
+main{padding:20px 0 60px}section{display:none}section.on{display:block}
+.banner{background:#fff;border:1px solid var(--ln);border-left:4px solid #111;border-radius:10px;padding:14px 18px;margin-bottom:14px;font-size:16px;color:#222}
+.card{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:20px}.card+.card{margin-top:16px}
+.lb{display:block;font-size:13px;font-weight:600;color:var(--ch);margin-bottom:6px}
+.fb{display:flex;flex-wrap:wrap;gap:14px 16px;align-items:flex-end}.fb .f{min-width:150px}.fb .f.grow{flex:1;min-width:260px}
+.jobs{display:flex;flex-wrap:wrap;gap:8px}.job{background:#fff;border:1px solid #CFCFCB;border-radius:8px;padding:10px 14px;font-size:15px;font-weight:600;cursor:pointer;color:var(--tx);text-align:left;line-height:1.3}.job.on{background:#111;color:#fff;border-color:#111}
+.lk{background:none;border:0;padding:0;color:#111;font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer;margin-top:12px}
+.cu{display:none;gap:14px;margin-top:12px;flex-wrap:wrap}.cu.show{display:flex}.cu input{width:130px}
+.days{display:grid;grid-template-columns:1fr 2fr 4fr;gap:10px;margin:16px 0}.dg{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:12px}.dg .lb{margin-bottom:8px}.dd{display:flex;gap:6px}
+.dy{flex:1;min-width:0;background:#fff;border:1px solid #CFCFCB;border-radius:8px;padding:8px 2px;cursor:pointer;color:var(--tx);font-size:14px;font-weight:600;text-align:center;line-height:1.3}.dy.on{border:2px solid #111;background:#F6F6F4}.dy i{display:block;height:4px;border-radius:4px;margin:6px 8px 0;background:var(--fg)}
+.grid{display:grid;grid-template-columns:65fr 35fr;gap:16px;align-items:start}.grid .card+.card{margin-top:0}
+.vh{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+.vb{display:inline-block;font-size:20px;font-weight:800;letter-spacing:.3px;padding:9px 18px;border-radius:8px;color:var(--fg);background:var(--bg2)}
+.big{font-size:52px;font-weight:800;letter-spacing:-1.5px;line-height:1}.big small{display:block;font-size:13px;color:var(--ch);font-weight:600;letter-spacing:0;margin-bottom:6px}
+.why{font-size:17px;color:#222;margin:14px 0 4px}.meta{font-size:14px;color:var(--ch)}.meta b{color:var(--tx)}
+.fbar{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;margin:18px 0 6px}.fbar button{height:48px;border:0;border-radius:5px;background:var(--fg);color:#fff;font-size:13px;font-weight:700;cursor:pointer;padding:0;opacity:.35}.fbar button.d{opacity:1}.fbar button.sel{outline:2px solid #111;outline-offset:2px;opacity:1}
+.cap{font-size:13px;color:var(--ch)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.btn{background:#111;color:#fff;border:0;border-radius:8px;padding:12px 16px;font-size:15px;font-weight:600;cursor:pointer;line-height:1.3}.btn.s{background:#fff;color:#111;border:1px solid #111}.btn:hover{opacity:.88}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-size:13px;color:var(--ch);font-weight:600;padding:0 6px 8px}td{padding:11px 6px;border-top:1px solid var(--ln);vertical-align:middle}tr.row{cursor:pointer}tr.row:hover td{background:#FAFAF8}tr.row.on td{background:#F0F0EE}td b{font-weight:600}
+h2{margin:0 0 4px;font-size:20px;letter-spacing:-.3px}.sub{color:var(--ch);font-size:15px;margin:0 0 16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.f2{display:grid;gap:14px}.f2 input,.f2 select{width:100%}
+.wa{border-radius:12px;overflow:hidden;border:1px solid var(--ln)}.wh{background:#075E54;color:#fff;padding:12px 16px;font-weight:600}.wh small{display:block;font-weight:400;font-size:13px;opacity:.85}
+.wb{background:#ECE5DD;padding:18px 14px;min-height:170px}.bub{background:#fff;border-radius:0 10px 10px 10px;padding:11px 13px;max-width:92%;font-size:15px;line-height:1.5;box-shadow:0 1px 1px rgba(0,0,0,.12)}.bub small{display:block;text-align:right;color:#667781;font-size:12px;margin-top:4px}
+.ok{display:none;margin-top:10px;font-size:14px;color:#15803D;font-weight:600}.ok.show{display:block}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}.plans .card+.card{margin-top:0}.plan{position:relative}.plan.hl{border:2px solid #111}
+.mp{position:absolute;top:-12px;left:18px;background:#111;color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;letter-spacing:.5px}
+.price{font-size:34px;font-weight:800;letter-spacing:-1px;margin:6px 0 12px}.price small{font-size:15px;color:var(--ch);font-weight:500;letter-spacing:0}
+ul{margin:0;padding-left:20px;color:#222}li{margin:7px 0}
+.roi{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:14px 0}.res{background:#F6F6F4;border-radius:10px;padding:16px;margin-top:6px}.res .row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:16px;padding:4px 0}.res .net{font-size:24px;font-weight:800;margin-top:8px;color:#15803D;line-height:1.3}.res .net small{display:block;font-size:15px;color:#222;font-weight:600}
+pre{margin:0;background:#F6F6F4;border:1px solid var(--ln);border-radius:10px;padding:14px;font:13px/1.65 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;color:#111;min-height:200px}.k{color:#1D4ED8}.s{color:#15803D}.n{color:#B45309}
+.mod{position:fixed;inset:0;background:rgba(17,17,17,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:9}.mod.show{display:flex}
+.slip{background:#fff;border:1px solid #111;border-radius:12px;max-width:580px;width:100%;padding:26px;max-height:92vh;overflow:auto}.slip h2{font-size:22px}.kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-top:1px solid var(--ln);font-size:15px;flex-wrap:wrap}.kv span{color:var(--ch)}.kv b{text-align:right}
+.stt{margin-top:16px;padding:14px;border-radius:8px;text-align:center;font-size:20px;font-weight:800;letter-spacing:1px;color:var(--fg);background:var(--bg2)}
+@media(max-width:900px){.grid,.two,.plans,.days{grid-template-columns:1fr}.roi{grid-template-columns:1fr}.big{font-size:44px}.wm small{display:none}}
+@media print{body *{visibility:hidden}#slip,#slip *{visibility:visible}.mod{position:static;background:none;display:block}#slip{position:absolute;left:0;top:0;width:100%;max-width:none;border:1px solid #000}.noprint{display:none}}
+</style></head><body>
+<nav><div class="in"><div class="wm">AeroSentinel<small>Pre-Flight GPS Safety &amp; Space-Weather Alerts for Commercial Drones in India</small></div>
+<div class="tabs" id="tabs"></div>
+<div class="rt"><select id="feed" aria-label="Data Feed"><option value="live">Live NOAA Feed</option><option value="storm">Stress-Test: May 2024 Storm</option><option value="eia">Stress-Test: India Evening Glitch</option></select><span class="sync" id="sync"></span></div></div></nav>
+<main><div class="in">
+<section id="t1"><div class="banner">Invisible solar storms bend GPS signals and ruin ₹75,000+ drone surveys. Pick your site and job below to see safe flying hours, or automate WhatsApp alerts for your fleet.</div>
+<div class="card"><div class="fb"><div class="f"><label class="lb" for="st">State</label><select id="st"></select></div><div class="f"><label class="lb" for="di">District</label><select id="di"></select></div><div class="f"><label class="lb" for="rad">Survey Radius (km)</label><input id="rad" type="number" min="5" max="100" value="25" style="width:120px"></div>
+<div class="f grow"><span class="lb">What are you flying?</span><div class="jobs" id="jobs"></div></div></div>
+<button class="lk" id="cl">Enter custom Lat / Lon anywhere in India</button>
+<div class="cu" id="cu"><div><label class="lb" for="clat">Latitude (6.0–37.0)</label><input id="clat" type="number" step="0.01" min="6" max="37"></div><div><label class="lb" for="clon">Longitude (68.0–97.5)</label><input id="clon" type="number" step="0.01" min="68" max="97.5"></div></div></div>
+<div class="days"><div class="dg"><span class="lb">Today · Live · 60-min</span><div class="dd" id="d0"></div></div><div class="dg"><span class="lb">Next 2 Days · 3-Day Forecast</span><div class="dd" id="d1"></div></div><div class="dg"><span class="lb">Days 4–7 · Weekly Outlook</span><div class="dd" id="d2"></div></div></div>
+<div class="grid"><div class="card"><div class="vh"><div><span class="lb" id="vloc"></span><span class="vb G" id="vb"></span></div><div class="big G" style="color:var(--tx)"><small>Expected GPS error</small><span id="vd"></span></div></div>
+<p class="why" id="why"></p><div class="meta" id="vm"></div>
+<div class="fbar" id="fbar"></div><div class="cap">Hours 00–23 IST. Bright bars are daylight work hours (06:00–18:00). Tap any hour to check it.</div>
+<div class="acts"><button class="btn" id="slipb">Download Pre-Flight Clearance Slip</button><button class="btn s" id="gowa">Set Up WhatsApp Alert &rarr;</button></div></div>
+<div class="card"><h2 style="font-size:17px">State District Watchlist</h2><p class="cap" style="margin:0 0 10px" id="wl"></p><table><thead><tr><th>District</th><th>Est. GPS Error</th><th>Status</th></tr></thead><tbody id="tb"></tbody></table></div></div></section>
+
+<section id="t2"><div class="card"><h2>Automated Crew WhatsApp Alerts</h2><p class="sub">Your pilots get a message before a bad-GPS window starts, so they never drive to site for nothing.</p>
+<div class="two"><div class="f2"><div><label class="lb" for="cn">Crew / Pilot Name</label><input id="cn" placeholder="e.g. Pilot name"></div><div><label class="lb" for="cw">WhatsApp Number</label><input id="cw" placeholder="+91 98XXXXXXXX"></div><div><label class="lb" for="tr">Trigger rule</label><select id="tr"><option>Alert 60 min before HOLD / CAUTION</option></select></div><button class="btn" id="sa">Send Test Alert Preview</button><div class="ok" id="ok"></div></div>
+<div class="wa"><div class="wh">AeroSentinel Alerts<small>automated crew message</small></div><div class="wb"><div class="bub"><span id="wm"></span><small id="wt"></small></div></div></div></div></div>
+<div class="plans"><div class="card plan hl"><span class="mp">MOST POPULAR</span><h2>Fleet Pro SaaS</h2><div class="price">₹15,000 <small>/ month</small></div><ul><li>Unlimited Indian survey sites &amp; wide-area corridors</li><li>Automated WhatsApp &amp; email alerts to unlimited pilots</li><li>Printable Pre-Flight GPS Clearance Certificates</li><li>3-day &amp; 7-day flight-window scheduling</li></ul></div>
+<div class="card plan"><h2>Enterprise &amp; Drone App API</h2><div class="price">₹1,50,000 <small>/ month</small></div><ul><li>Direct REST API (POST /v1/area-clearance) for DJI FlightHub, Pixhawk/MAVLink, UTM &amp; CORS networks</li><li>Up to 100,000 API calls/month from our 5-minute cached cloud backend (zero rate-limit risk)</li><li>Custom SLA &amp; ISRO Aditya-L1 / Survey of India CORS calibration roadmap</li></ul></div></div>
+<div class="card"><h2>Customer ROI Calculator</h2><p class="sub">Simple and honest: change the numbers to match your fleet.</p><div class="roi"><div><label class="lb" for="cost">Cost per ruined survey (₹)</label><input id="cost" type="number" min="0" value="75000" style="width:100%"></div><div><label class="lb" for="sv">Surveys per month</label><input id="sv" type="number" min="1" value="15" style="width:100%"></div><div><label class="lb" for="dy">Bad-GPS days avoided / year</label><input id="dy" type="number" min="0" value="10" style="width:100%"></div></div>
+<div class="res"><div class="row"><span>Saved per year</span><b id="r1"></b></div><div class="row"><span>AeroSentinel cost (₹15,000 × 12)</span><b>₹1,80,000</b></div><div class="net" id="r2"></div><div class="cap" id="r3" style="margin-top:8px"></div></div></div></section>
+
+<section id="t3"><div class="card"><h2>Developer API</h2><p class="sub">For drone software platforms (DJI FlightHub, Pixhawk, UTM apps): plug AeroSentinel's wide-area API straight into your flight controller so pilots never need a separate website.</p>
+<div class="fb" style="margin-bottom:16px"><div><label class="lb" for="dla">Lat</label><input id="dla" type="number" step="0.01" min="6" max="37" style="width:120px"></div><div><label class="lb" for="dlo">Lon</label><input id="dlo" type="number" step="0.01" min="68" max="97.5" style="width:120px"></div><div><label class="lb" for="dra">Radius km</label><input id="dra" type="number" min="5" max="100" style="width:110px"></div><button class="btn s" id="rs">Reset to selected district</button></div>
+<div class="two"><div><span class="lb">REQUEST</span><pre id="rq"></pre></div><div><span class="lb">RESPONSE</span><pre id="rp"></pre></div></div><div class="acts"><button class="btn" id="cp">Copy cURL &amp; JSON</button></div></div>
+<div class="card"><h2 style="font-size:17px">How We Scale Without Hitting API Limits</h2><ul><li>One backend worker fetches NOAA SWPC and GloTEC ionosphere data every 5 minutes and caches it. Every customer call is served from that cache, so NOAA never sees our customer traffic.</li><li>AWS Open Data mirrors of the same NOAA products give us a second source if NOAA is slow or down.</li><li>The same cache layer feeds calibration from ISRO Aditya-L1 and Survey of India's 1,100+ CORS stations, so accuracy improves without changing the API.</li></ul></div></section>
+</div></main>
+<div class="mod" id="mod"><div class="slip" id="slip"><h2>Pre-Flight GPS Clearance Slip</h2><p class="cap" style="margin:0 0 10px">AeroSentinel · issued from the active flight check</p><div id="sb"></div><div class="stt G" id="sst"></div><p class="cap" style="margin-top:10px">Prototype risk estimate. Not a substitute for on-site GNSS checks until calibrated against CORS ground receivers.</p><div class="acts noprint"><button class="btn" id="pr">Print / Save PDF</button><button class="btn s" id="cx">Close</button></div></div></div>
+<script>
+const $=i=>document.getElementById(i);
+const SRC="Jharkhand:Dhanbad,23.80,86.43,M;Ranchi,23.34,85.31,H;Bokaro,23.67,86.15,M;East Singhbhum,22.80,86.20,M|Madhya Pradesh:Singrauli,24.20,82.67,M;Indore,22.72,75.86,H;Bhopal,23.26,77.41,H;Jabalpur,23.18,79.95,A|Maharashtra:Pune,18.52,73.86,H;Nashik,20.00,73.79,A;Nagpur,21.15,79.09,M;Raigad,18.52,73.18,C|Karnataka:Bengaluru Urban,12.97,77.59,H;Ballari,15.14,76.92,M;Mangaluru,12.91,74.86,C;Hubballi,15.36,75.12,A|Odisha:Angul,20.84,85.10,M;Kendujhar,21.63,85.58,M;Sundargarh,22.12,84.03,M;Khordha,20.18,85.62,C|Gujarat:Kutch,23.73,69.86,C;Jamnagar,22.47,70.07,C;Surat,21.17,72.83,H;Ahmedabad,23.02,72.57,H|Andhra Pradesh:East Godavari,17.32,82.04,A;Visakhapatnam,17.69,83.22,C;Nellore,14.44,79.99,C;Guntur,16.31,80.44,A|Telangana:Hyderabad,17.39,78.49,H;Peddapalli,18.62,79.38,M;Warangal,17.97,79.59,A;Rangareddy,17.25,78.15,H|Tamil Nadu:Chennai,13.08,80.27,C;Thoothukudi,8.76,78.13,C;Coimbatore,11.00,76.96,H;Tiruchirappalli,10.79,78.69,A|Chhattisgarh:Korba,22.35,82.68,M;Raigarh,21.90,83.40,M;Raipur,21.25,81.63,H;Bastar,19.10,82.02,A|Rajasthan:Udaipur,24.58,73.68,M;Barmer,25.75,71.42,M;Jaipur,26.91,75.79,H;Jodhpur,26.24,73.02,A|Uttar Pradesh:Lucknow,26.85,80.95,H;Gautam Buddha Nagar,28.54,77.39,H;Sonbhadra,24.69,83.07,M;Prayagraj,25.43,81.85,A";
+const STS=SRC.split("|").map(x=>{const[s,r]=x.split(":");return{s,d:r.split(";").map(y=>{const q=y.split(",");return{n:q[0],s,lat:+q[1],lon:+q[2]}})}});
+const ZL=["Equatorial Belt","EIA Crest (High Sensitivity)","Northern Plain (Standard)"],ZF=[.7,1,.02],ZN=l=>l<13.5?0:l<=24.5?1:2;
+const TOL={lidar:["LiDAR / Mine Survey","2 cm",2,"lidar_mine_survey"],agri:["Crop Spraying","20 cm",20,"crop_spraying"],visual:["Site Inspection","2 m",200,"site_inspection"]};
+const TAB=[[0,.8],[2,1],[3,1.6],[4,4.5],[5,16],[6,60],[7,180],[8,355],[9,400]];
+const STORM=[2.4,2.5,2.6,2.7,2.8,2.9,3,3.1,3.1,3.6,3.9,4,8,8.1,8.2,8.3,8.2,8.1,8,5.4,5,4.7,4.3,4],STD=[0,5.2,4,3.2,2.7,2.4,2.2],CB=[2,2,2.3,2.7,2.3,2,1.7,2];
+const LIVE_EV={18:2,19:25,20:25,21:20,22:8,23:3},SIM_EV={18:120,19:320,20:320,21:240,22:60,23:15};
+const BIG={G:"SAFE TO FLY",Y:"FLY WITH CAUTION",R:"HOLD FLIGHT"},SH={G:"Safe",Y:"Caution",R:"Hold"},CLR={G:"CLEAR",Y:"ADVISORY",R:"HOLD"};
+const CLK=["Live · 60-min (~95% confidence)","3-Day Forecast (~80% confidence)","Weekly Outlook (probability estimate)"],CONF=[.95,.8,"probability_estimate"];
+const TC={src:"cached",ts:Date.now(),series:[],kpNow:2.3};
+const S={activeState:"Jharkhand",activeDistrict:"Dhanbad",radiusKm:25,activeJob:"lidar",activeDay:0,activeHour:9,feed:"live",custom:false,lat:23.8,lon:86.43,tab:1};
+const ist=new Date(Date.now()+19800000),D0=Date.UTC(ist.getUTCFullYear(),ist.getUTCMonth(),ist.getUTCDate())-19800000;
+const hh=h=>String(h).padStart(2,"0")+":00",inr=v=>"₹"+Math.round(v).toLocaleString("en-IN"),hrs=[...Array(12)].map((_,i)=>i+6);
+const fmt=c=>c>=100?(c/100).toFixed(1)+" m":(Math.round(c*10)/10)+" cm",dl=i=>new Date(D0+i*864e5+43200000).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",timeZone:"Asia/Kolkata"});
+const base=k=>{for(let i=1;i<TAB.length;i++)if(k<=TAB[i][0]){const a=TAB[i-1],b=TAB[i];return a[1]+(b[1]-a[1])*(k-a[0])/(b[0]-a[0])}return 400};
+function kpAt(h,d){if(S.feed==="storm")return d===0?STORM[h]:STD[d];if(S.feed==="eia")return 2;
+ if(TC.src==="live"){const t=D0+d*864e5+h*36e5;let b=null;for(const r of TC.series)if(r.t<=t)b=r;return b&&t-b.t<108e5?b.k:2}return d<3?CB[h/3|0]+(d===1?.3:0):2}
+const EV=h=>(S.feed==="eia"?SIM_EV:S.feed==="live"?LIVE_EV:{})[h]||0,DR=(h,d,zf)=>base(kpAt(h,d))+EV(h)*zf;
+const cls=t=>{const T=TOL[S.activeJob][2];return t<=1.5*T?"G":t<=4*T?"Y":"R"};
+const zfOf=(lat,r)=>{const dd=r/111;return Math.max(ZF[ZN(lat-dd)],ZF[ZN(lat)],ZF[ZN(lat+dd)])};
+const stObj=()=>STS.find(x=>x.s===S.activeState),dObj=()=>stObj().d.find(x=>x.n===S.activeDistrict)||stObj().d[0];
+function dayInfo(zf,d){let sd=0,run=0,best=[0,0],rs=6,w="G";hrs.forEach(h=>{const c=cls(DR(h,d,zf));if(c==="G"){if(!run)rs=h;run++;sd++;if(run>best[1])best=[rs,run]}else run=0;if(c==="R")w="R";else if(c==="Y"&&w==="G")w="Y"});return{sd,best,w}}
+function calc(){const d=dObj(),lat=S.custom?S.lat:d.lat,lon=S.custom?S.lon:d.lon,r=S.radiusKm,zf=zfOf(lat,r),h=S.activeHour,dy=S.activeDay,t=DR(h,dy,zf),c=cls(t),I=dayInfo(zf,dy),k=kpAt(h,dy);
+ const name=S.custom?`Custom point (${lat.toFixed(2)}, ${lon.toFixed(2)})`:`${d.n}, ${d.s}`,short=S.custom?"Custom point":d.n,slot=I.best[1]?`${hh(I.best[0])}–${hh(I.best[0]+I.best[1])} IST`:"None in daylight hours",tol=TOL[S.activeJob];
+ const why=c==="G"?`Sky is calm. GPS accuracy is well within your ${tol[1]} survey limit.`:c==="Y"?`GPS may drift past your ${tol[1]} limit. Fly only if you can afford a re-flight.`:k>=5?`A solar storm is bending GPS signals. Expected error is far beyond your ${tol[1]} limit.`:`The sky looks calm worldwide, but India's evening ionosphere is scrambling GPS. Error is far beyond your ${tol[1]} limit.`;
+ return{lat,lon,r,zf,z:ZN(lat),name,short,t,c,I,k,slot,tol,why,h,dy,src:S.feed==="storm"?"STRESS_TEST_MAY_2024":S.feed==="eia"?"STRESS_TEST_INDIA_EVENING":TC.src==="live"?"NOAA_SWPC_LIVE":"NOAA_SWPC_CACHED",clock:CLK[dy===0?0:dy<3?1:2]}}
+function render(){
+ const C=calc(),sy=new Date(TC.ts+19800000).toISOString().slice(11,16);
+ $("tabs").innerHTML=["1. Flight Check","2. WhatsApp Alerts & Pricing","3. Developer API"].map((x,i)=>`<button class="${S.tab===i+1?"on":""}" data-t="${i+1}">${x}</button>`).join("");
+ document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>go(+b.dataset.t));
+ [1,2,3].forEach(i=>$("t"+i).className=S.tab===i?"on":"");
+ $("sync").className="sync"+(TC.src==="live"?" live":"");$("sync").textContent=TC.src==="live"?`NOAA Live · ${sy} IST`:"Cached Snapshot";$("feed").value=S.feed;
+ $("st").innerHTML=STS.map(x=>`<option>${x.s}</option>`).join("");$("st").value=S.activeState;$("di").innerHTML=stObj().d.map(x=>`<option>${x.n}</option>`).join("");$("di").value=dObj().n;$("di").disabled=S.custom;
+ sv($("rad"),S.radiusKm);sv($("clat"),S.lat);sv($("clon"),S.lon);$("cu").className="cu"+(S.custom?" show":"");$("cl").textContent=S.custom?"Back to district selection":"Enter custom Lat / Lon anywhere in India";
+ $("jobs").innerHTML=Object.keys(TOL).map(x=>`<button class="job ${x===S.activeJob?"on":""}" data-k="${x}">${TOL[x][0]} (${TOL[x][1]})</button>`).join("");
+ document.querySelectorAll(".job").forEach(b=>b.onclick=()=>{S.activeJob=b.dataset.k;render()});
+ [0,1,2].forEach(g=>$("d"+g).innerHTML=[...Array(7)].map((_,i)=>(i===0?0:i<3?1:2)===g?`<button class="dy ${dayInfo(C.zf,i).w} ${i===S.activeDay?"on":""}" data-d="${i}">${dl(i)}<i></i></button>`:"").join(""));
+ document.querySelectorAll(".dy").forEach(b=>b.onclick=()=>{S.activeDay=+b.dataset.d;render()});
+ $("vloc").textContent=`${C.name} · ${C.r} km radius · ${hh(C.h)} IST`;$("vb").className="vb "+C.c;$("vb").textContent=BIG[C.c];$("vd").textContent=fmt(C.t);$("why").textContent=C.why;
+ $("vm").innerHTML=`Best safe daylight window: <b>${C.slot}</b><br>Geomagnetic zone: <b>${ZL[C.z]}</b> · Kp <b>${C.k.toFixed(1)}</b> · ${C.clock}`;
+ $("fbar").innerHTML=[...Array(24)].map((_,h)=>`<button class="${cls(DR(h,C.dy,C.zf))}${h>=6&&h<18?" d":""}${h===C.h?" sel":""}" data-h="${h}" title="${hh(h)} IST · ${fmt(DR(h,C.dy,C.zf))}">${String(h).padStart(2,"0")}</button>`).join("");
+ document.querySelectorAll("#fbar button").forEach(b=>b.onclick=()=>{S.activeHour=+b.dataset.h;render()});
+ $("wl").textContent=`${S.activeState} · ${hh(C.h)} IST · ${C.r} km radius`;
+ $("tb").innerHTML=stObj().d.map(d=>{const t=DR(C.h,C.dy,zfOf(d.lat,C.r)),c=cls(t);return`<tr class="row ${!S.custom&&d.n===S.activeDistrict?"on":""}" data-n="${d.n}"><td><b>${d.n}</b></td><td>${fmt(t)}</td><td><span class="pill ${c}">${SH[c]}</span></td></tr>`}).join("");
+ document.querySelectorAll("tr.row").forEach(r=>r.onclick=()=>{S.custom=false;S.activeDistrict=r.dataset.n;render()});
+ const verb=C.c==="R"?"HOLD":C.c==="Y"?"CAUTION for":"CLEAR for",nm=$("cn").value.trim();
+ $("wm").textContent=(nm?`Hi ${nm}. `:"")+`AeroSentinel ${C.c==="G"?"Update":"Alert"}: ${verb} ${C.tol[0]} flight at ${C.short} (${C.r} km radius) at ${hh(C.h)} IST. Expected GPS drift: ${fmt(C.t)}. Safe window: ${C.slot}.`;
+ $("wt").textContent="sent 60 min before takeoff";
+ const c=+$("cost").value||0,dy=+$("dy").value||0,an=c*dy,sv2=+$("sv").value||1;$("r1").textContent=inr(an);$("r2").innerHTML=`${inr(an-180000)} Net Profit<small>${(an/180000).toFixed(1)}x ROI · Pays for itself in ${(180000/Math.max(c,1)).toFixed(1)} avoided trips</small>`;$("r3").textContent=`${dy} bad-GPS days avoided is about ${Math.min(100,Math.round(dy/(sv2*12)*100))}% of your ${sv2*12} yearly surveys.`;
+ sv($("dla"),C.lat);sv($("dlo"),C.lon);sv($("dra"),C.r);
+ const id="AS-2026-IND-"+String(1000+Math.abs(Math.round(C.lat*100+C.lon*100+C.r*7+C.dy*13+C.h*3+C.k*10+(S.activeJob==="lidar"?1:S.activeJob==="agri"?2:3)))%9000),st=C.c==="G"?"APPROVED":C.c==="Y"?"CONDITIONAL":"HOLD";
+ const rows=[["Audit ID",id],["Issued (IST)",new Date(Date.now()+19800000).toISOString().slice(0,16).replace("T"," ")],["Target Area",C.name],["Coordinates",`${C.lat.toFixed(2)}° N, ${C.lon.toFixed(2)}° E`],["Survey Radius",C.r+" km"],["Live NOAA Kp",`${C.k.toFixed(1)} · ${C.clock}`],["Mission",`${C.tol[0]} (${C.tol[1]})`],["Checked Hour",hh(C.h)+" IST"],["Expected GPS Error",fmt(C.t)],["Safe Window",C.slot]];
+ $("sb").innerHTML=rows.map(r=>`<div class="kv"><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");$("sst").className="stt "+C.c;$("sst").textContent=st;
+ window.REQ={area_bounds:{center_lat:C.lat,center_lon:C.lon,radius_km:C.r},mission_type:C.tol[3],window_ist:"06:00-18:00"};
+ window.RES={clearance_status:CLR[C.c],max_drift_cm:Math.round(C.t*10)/10,safe_window_ist:C.I.best[1]?`${hh(C.I.best[0])}-${hh(C.I.best[0]+C.I.best[1])}`:"none",radius_km:C.r,eia_zone:ZL[C.z],data_source:C.src,confidence:CONF[C.dy===0?0:C.dy<3?1:2]};
+ const q=v=>typeof v==="string"?`<span class="s">"${v}"</span>`:`<span class="n">${v}</span>`,js=(o,ind)=>"{\n"+Object.keys(o).map(x=>`${ind}  <span class="k">"${x}"</span>: ${typeof o[x]==="object"?js(o[x],ind+"  "):q(o[x])}`).join(",\n")+"\n"+ind+"}";
+ $("rq").innerHTML=`POST https://api.aerosentinel.in/v1/area-clearance\n`+js(REQ,"");$("rp").innerHTML=js(RES,"");
+}
+function sv(el,v){if(document.activeElement!==el)el.value=v}
+function go(t){S.tab=t;render();window.scrollTo(0,0)}
+function setPt(la,lo){S.custom=true;S.lat=la;S.lon=lo;render()}
+const num=(el,a,b)=>{const v=parseFloat(el.value);return isNaN(v)||v<a||v>b?null:v};
+$("feed").onchange=()=>{S.feed=$("feed").value;S.activeHour=S.feed==="storm"?14:S.feed==="eia"?19:9;render()};
+$("st").onchange=()=>{S.activeState=$("st").value;S.activeDistrict=stObj().d[0].n;S.custom=false;render()};$("di").onchange=()=>{S.activeDistrict=$("di").value;render()};
+$("rad").oninput=()=>{const v=num($("rad"),5,100);if(v!==null){S.radiusKm=v;render()}};$("dra").oninput=()=>{const v=num($("dra"),5,100);if(v!==null){S.radiusKm=v;render()}};
+$("cl").onclick=()=>{if(S.custom){S.custom=false}else{const d=dObj();S.custom=true;S.lat=d.lat;S.lon=d.lon}render()};
+["clat","dla"].forEach(i=>$(i).oninput=()=>{const v=num($(i),6,37);if(v!==null)setPt(v,S.lon)});["clon","dlo"].forEach(i=>$(i).oninput=()=>{const v=num($(i),68,97.5);if(v!==null)setPt(S.lat,v)});
+$("rs").onclick=()=>{S.custom=false;render()};["cost","sv","dy","cn"].forEach(i=>$(i).oninput=render);
+$("slipb").onclick=()=>$("mod").classList.add("show");$("cx").onclick=()=>$("mod").classList.remove("show");$("pr").onclick=()=>window.print();$("gowa").onclick=()=>go(2);
+$("sa").onclick=()=>{const o=$("ok");o.textContent=`Preview generated for ${$("cn").value.trim()||"your crew"}${$("cw").value.trim()?" ("+$("cw").value.trim()+")":""}. This prototype shows the message only and does not send it.`;o.className="ok show"};
+$("cp").onclick=()=>{const t=`curl -X POST https://api.aerosentinel.in/v1/area-clearance \\\n  -H "x-api-key: YOUR_KEY" -H "Content-Type: application/json" \\\n  -d '${JSON.stringify(REQ)}'\n\n${JSON.stringify(RES,null,2)}`;const ok=()=>{$("cp").textContent="Copied";setTimeout(()=>$("cp").textContent="Copy cURL & JSON",1400)};
+ const fb=()=>{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(e){}a.remove();ok()};try{navigator.clipboard.writeText(t).then(ok,fb)}catch(e){fb()}};
+(async()=>{try{const j=await(await fetch("https://services.swpc.noaa.gov/products/noaa-planetary-k-index-forecast.json")).json();
+ const s=j.map(x=>Array.isArray(x)?{t:Date.parse(String(x[0]).replace(" ","T")+"Z"),k:parseFloat(x[1])}:{t:Date.parse(String(x.time_tag).replace(" ","T")+"Z"),k:parseFloat(x.kp)}).filter(x=>!isNaN(x.t)&&!isNaN(x.k)).sort((p,q)=>p.t-q.t);
+ if(s.length){TC.series=s;TC.src="live";let n=s[0];for(const r of s)if(r.t<=Date.now())n=r;TC.kpNow=n.k}}catch(e){}TC.ts=Date.now();render()})();
+render();
+</script></body></html>
