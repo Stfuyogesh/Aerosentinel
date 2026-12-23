@@ -1,1 +1,104 @@
-AeroSentinelPre-Flight GPS Safety & Space-Weather Alerts for Commercial Drones in India73% of India's projected $44B space economy is downstream software—not rockets. AeroSentinel turns invisible space weather into simple, automated pre-flight operational decisions.The Problem: Operational BlindnessCommercial drone crews in India (mining LiDAR surveys, highway corridors, SVAMITVA land mapping, and precision agriculture) routinely check wind speed, rain, battery, and airspace before takeoff—but have zero visibility into invisible GPS interference overhead.Ruined Surveys: A single commercial LiDAR/mining survey costs ₹60,000–₹3.5 Lakh (avg. ₹75,000 loss per rejected trip).Stockpile Billing Errors: A 15–20 cm height drift across a coal or quarry stockyard skews volume tonnage calculations by lakhs.Crash Risk: Sudden GPS lock drops push ₹10–15 Lakh commercial drones out of position-hold into manual wind-drift mode.Global Proof: The May 2024 G5 geomagnetic storm caused $500M+ in documented precision-GPS losses in agriculture alone.Why GPS Breaks (In Plain English)GPS satellites orbit 20,000 km above Earth and beam timing signals down to drones. Those radio waves pass through an electrically charged upper-atmosphere layer called the ionosphere. Solar storms—and India's natural post-sunset equatorial air turbulence—churn up that layer like waves in a swimming pool, bending and flickering GPS signals. While smartphones barely notice a 3-meter wobble, 2 cm RTK engineering drones fail silently.The SolutionAeroSentinel is a zero-hardware B2B SaaS & REST API platform that translates raw space-weather telemetry into clear SAFE / CAUTION / HOLD flight windows—delivered directly into a fleet manager's workflow.Core Features (Included in AeroSentinel.html)Flight Check Console (Tab 1):Instant SAFE TO FLY / FLY WITH CAUTION / HOLD FLIGHT verdict with expected GPS drift (cm/m) and a clickable 24-hour daylight flight-window bar (06:00–18:00 IST).State & District Watchlist covering 12 major Indian states (48 operational districts) with real Latitude/Longitude and geomagnetic Equatorial Ionization Anomaly (EIA) zoning.Printable Pre-Flight Clearance Certificate: Generates an auditable compliance slip with unique Audit ID, coordinates, survey radius, live NOAA Kp reading, and approval status.Automated WhatsApp Alerts & SaaS Pricing (Tab 2):Interactive crew alert configurator generating real-time WhatsApp hold notifications pushed to field pilots 60 minutes before takeoff.Transparent B2B SaaS pricing tiers and an interactive Annual Fleet ROI Calculator.Wide-Area Developer API (Tab 3):Live interactive preview of POST /v1/area-clearance accepting any Latitude, Longitude, and Survey Radius (5–100 km) anywhere in India—proving 100% nationwide corridor coverage without hardware lock-in.Discreet Historical Stress-Testing:Runs on Live NOAA SWPC telemetry by default, with built-in historical stress-test profiles (May 10, 2024 G5 Storm and India EIA Post-Sunset Scintillation) so operators can verify emergency hold workflows on calm days.Architecture & ScalabilitySingle-Fetch Prototype (Zero Redundant Calls)On page load, AeroSentinel.html performs one background fetch to NOAA SWPC's public operational forecast feed (noaa-planetary-k-index-forecast.json) and caches it in memory (TELEMETRY_CACHE).Switching states, districts, custom coordinates, jobs, or tabs runs 100% client-side with zero extra network calls. If offline or blocked by CORS, it silently falls back to a cached baseline snapshot.Production Architecture (Zero Rate-Limit Risk)Backend Caching: One AeroSentinel cloud worker fetches NOAA SWPC, NOAA GloTEC (global 2.5°×5° ionospheric GeoJSON grid), and AWS Open Data mirrors once every 5 minutes (12 calls/hour total), serving 100,000+ drones from our own cached API at ~90%+ gross margins.3-Clock Automated Forecasting:15–60 Min Ahead (~95% conf): Live L1 warning satellites (DSCOVR / ISRO Aditya-L1).1–3 Days Ahead (~80% conf): Solar telescopes tracking CMEs leaving the Sun.4–7+ Days Ahead (Probability): 27-day Sun rotation cycle + Indian equatorial patterns.India Precision Roadmap: Calibrating local risk thresholds using ISRO Aditya-L1 solar data, Survey of India's 1,100+ permanent CORS GNSS stations (~60–80 km spacing), and pilot customers' real RTK flight logs.Business Model & Unit EconomicsTierTarget CustomerPricingKey ValueFleet Pro SaaSCommercial Drone-as-a-Service (DaaS), Mining & Infra Survey Fleets₹15,000 / month (₹1.8L/yr)Multi-site monitoring, automated WhatsApp pilot alerts, printable Pre-Flight Clearance CertificatesEnterprise / App APIDrone OEMs, UTM / Digital Sky Platforms, Private CORS Networks₹1,50,000 / monthEmbedded wide-area REST API (POST /v1/area-clearance), up to 100k calls/month, custom SLACustomer ROI: Avoiding just 10 bad-GPS days/year at ₹75,000 per survey saves ₹7.5 Lakh against a ₹1.8 Lakh annual plan (4.2x ROI — breaks even after 2.4 prevented re-flights).Long-Term Vision: Building the "Tomorrow.io for Space Weather"—scaling from India's 51,000 commercial drones today into aviation, offshore maritime positioning, and power-grid storm protection.Quick Start (Run Locally in 10 Seconds)Zero dependencies, zero build step, zero API keys required.Download or clone this repository.Open AeroSentinel.html directly in any modern browser (Chrome, Edge, Safari, Firefox).(Optional) Host live in 30 seconds by dragging AeroSentinel.html onto Netlify Drop to enable direct live NOAA SWPC syncing outside local file restrictions.Tech StackFrontend Prototype: Single-file HTML5, CSS3 (clean Light-Mode enterprise design), Vanilla JavaScript (ES6+)Live Space-Weather Data: NOAA Space Weather Prediction Center (SWPC) Public JSON APIPlanned Production Stack: Node.js / Python cached ingestion worker, Redis geospatial cache, NOAA GloTEC + AWS Open Data, ISRO Aditya-L1, Survey of India CORS calibration, WhatsApp Business APIBuilt for the Business Pitch Competition — Problem Statement: "Business scope in Space technology."
+# AeroSentinel
+
+**Pre-Flight GPS Safety & Space-Weather Risk Operations for Commercial Drones in India**
+
+AeroSentinel is a zero-hardware B2B SaaS platform and wide-area REST API that translates live space-weather telemetry into actionable **SAFE / CAUTION / HOLD** pre-flight decisions, automated WhatsApp crew alerts, and printable GNSS clearance certificates for commercial drone fleets.
+
+---
+
+## The Problem: Operational Blindness
+
+Commercial drone crews check wind speed, rain, battery, and airspace before takeoff—but have **zero visibility into invisible ionospheric GPS interference** overhead.
+
+- **Ruined Surveys:** A single high-precision LiDAR or mining survey in India costs **₹60,000–₹3.5 Lakh** (avg. **₹75,000/trip**). A 20–50 cm vertical GPS drift forces clients to reject the map and triggers expensive re-flights.
+- **Stockpile Billing Errors:** On a standard $100\text{ m} \times 100\text{ m}$ coal or quarry yard, a 20 cm vertical drift miscounts ~1,700 tonnes of material—skewing contractor billing by tens of lakhs.
+- **Crash & Liability Risk:** Sudden satellite lock drops during geomagnetic storms or equatorial scintillation put ₹10–15 Lakh aircraft into uncontrolled wind-drift mode.
+- **Why Global Apps Fail India:** Generic consumer Kp apps track high-latitude global averages and miss localized post-sunset plasma turbulence across India's **Equatorial Ionization Anomaly (EIA)** belt.
+
+---
+
+## Key Features (`AeroSentinel.html`)
+
+1. **Flight Check Console (Tab 1):**
+   - **100% India Coverage:** 12 major Indian states (48 operational districts) with real geomagnetic EIA zoning (*Equatorial Belt*, *EIA Crest*, *Northern Plain*) plus **Custom Wide-Area Coordinate & Radius (`5–100 km`)** evaluation for highways, mines, and solar corridors.
+   - **Job-Specific Precision Thresholds:** Evaluates risk against mission tolerance—`RTK LiDAR / Mining (2 cm)`, `Precision Agri (20 cm)`, and `Visual Inspection (2 m)`.
+   - **3-Clock Forecast Horizons:** Live L1 satellite window (15–60 min), Solar Telescope CME forecast (1–3 days), and 27-day Sun rotation outlook (4–7 days).
+   - **Printable Clearance Certificates:** One-click pre-flight GNSS Risk Clearance Slip with Audit ID, coordinates, Kp reading, and valid daylight window for client and compliance records.
+
+2. **Automated WhatsApp Alerts & Fleet SaaS (Tab 2):**
+   - Configures automated WhatsApp hold notifications pushed to field pilots 60 minutes before takeoff.
+   - Interactive B2B ROI calculator tied to fleet survey volume and re-flight costs.
+
+3. **Wide-Area Developer API (Tab 3):**
+   - Interactive `POST /v1/area-clearance` request/response preview for flight-control platforms (**DJI FlightHub 2**, **Pixhawk / MAVLink**, **FlytBase**, and **UTM / Digital Sky** portals).
+
+4. **Historical Stress-Test Modes:**
+   - Default view runs on **Live NOAA SWPC telemetry** (fetched once on load and cached in memory with zero redundant calls).
+   - Built-in stress-test replays for the **May 2024 G5 Storm** and **India EIA Post-Sunset Scintillation** to verify alert workflows on calm days.
+
+---
+
+## Wide-Area API Example
+
+```json
+POST [https://api.aerosentinel.in/v1/area-clearance](https://api.aerosentinel.in/v1/area-clearance)
+{
+  "area_bounds": {
+    "center_lat": 23.80,
+    "center_lon": 86.43,
+    "radius_km": 25
+  },
+  "mission_type": "rtk_lidar_mining",
+  "window_ist": "06:00-18:00"
+}
+```
+
+**Sample Response:**
+
+```json
+{
+  "clearance_status": "CLEAR",
+  "data_source": "NOAA_SWPC_LIVE",
+  "eia_zone": "EIA Crest (High Sensitivity)",
+  "max_drift_in_area_cm": 1.4,
+  "safe_window_ist": "06:00-18:00",
+  "confidence": "95% (L1 Live)"
+}
+```
+
+---
+
+## Architecture, Scaling & Data Licensing
+
+- **Zero Upstream Rate-Limit Risk:** In production, a single AeroSentinel cloud worker fetches NOAA SWPC feeds and AWS Open Data mirrors (`s3://noaa-swpc-pds`) once every 5 minutes (**12 calls/hour total**), caches the processed risk grid in memory, and serves 100,000+ drones from our own API.
+- **Commercial Data Legality:** Live telemetry is sourced from **NOAA SWPC** (U.S. federal public-domain open data, explicitly free for commercial use with attribution and server-side caching—the same legal foundation used by commercial weather platforms like AccuWeather and Tomorrow.io). AeroSentinel is an independent commercial product and is not affiliated with or endorsed by NOAA or NASA.
+
+---
+
+## Business Model & Unit Economics
+
+| Plan | Price | Target Buyer | Included |
+| :--- | :--- | :--- | :--- |
+| **Fleet Pro SaaS** | ₹15,000 / month (₹1.8L/yr) | Commercial DaaS, Mining & Infra Survey Fleets | Unlimited India sites/corridors, WhatsApp pilot alerts, printable clearance slips |
+| **Enterprise / App API** | ₹1,50,000 / month | Drone OEMs, FlightHub/UTM Apps, CORS Networks | Embedded `POST /v1/area-clearance` API (up to 100k checks/mo), custom SLA |
+
+- **Gross Margin:** ~90%+ (pure software, zero hardware CapEx).
+- **Customer ROI:** Avoiding just **10 bad-GPS days/year** at ₹75,000/survey saves **₹7.5 Lakh/year** against a ₹1.8 Lakh subscription (**4.2x ROI** — breaks even after 2.4 prevented re-flights).
+
+---
+
+## Roadmap
+
+- **Phase 1 (Current Prototype):** Single-fetch live NOAA SWPC telemetry + India geomagnetic EIA latitude model + wide-area coordinate/radius evaluation.
+- **Phase 2 (Production India Layer):** Ingest **NOAA GloTEC** global ionospheric GeoJSON grids, **ISRO Aditya-L1** solar feeds, and calibrate local error curves against **Survey of India's 1,100+ permanent CORS stations** and pilot customers' RTK flight logs.
+- **Phase 3 (Horizontal Expansion):** Scale the same space-weather risk engine into aviation corridors, offshore maritime positioning, autonomous ports, and power-grid storm protection.
+
+---
+
+## Quick Start
+
+Zero build step, zero dependencies, and zero API keys required.
+
+1. Download or clone this repository.
+2. Open `AeroSentinel.html` directly in Chrome, Edge, or Brave—or deploy instantly by dragging the file onto **Netlify Drop** / **GitHub Pages** to enable live browser fetches from NOAA SWPC.
+3. Use the top-right **Feed Mode** selector to toggle between `Live NOAA Feed` and historical storm stress-tests.
